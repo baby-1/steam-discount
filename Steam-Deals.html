@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1.0">
+<title>Steam Discount Central</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+body{background:#0a0a1a;font-family:'Segoe UI','PingFang SC',system-ui,sans-serif;padding:20px;color:#e0e0f0;min-height:100vh;overflow-x:hidden}
+
+/* === Liquid BG === */
+.lq{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden;background:#0a0a1a}
+.lq .b{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.10;animation:bm 25s ease-in-out infinite alternate}
+.lq .b:nth-child(1){width:600px;height:600px;background:#4f46e5;top:-200px;left:-200px;animation-duration:20s}
+.lq .b:nth-child(2){width:500px;height:500px;background:#06b6d4;top:60%;left:70%;animation-duration:25s;animation-delay:-5s}
+.lq .b:nth-child(3){width:400px;height:400px;background:#8b5cf6;top:20%;left:50%;animation-duration:30s;animation-delay:-10s}
+.lq .b:nth-child(4){width:350px;height:350px;background:#f59e0b;top:80%;left:10%;animation-duration:22s;animation-delay:-15s}
+.lq .b:nth-child(5){width:300px;height:300px;background:#ec4899;top:40%;left:80%;animation-duration:28s;animation-delay:-8s}
+@keyframes bm{0%{transform:translate(0,0) scale(1)}25%{transform:translate(40px,-50px) scale(1.1)}50%{transform:translate(-50px,30px) scale(0.9)}75%{transform:translate(30px,40px) scale(1.05)}100%{transform:translate(-30px,-20px) scale(0.95)}}
+.lq::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(79,70,229,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(79,70,229,0.05) 1px,transparent 1px);background-size:50px 50px}
+.sc{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px)}
+
+/* === Header === */
+.hd{text-align:center;padding:20px 0 10px;position:relative}
+.hd h1{font-family:'Orbitron','Segoe UI',sans-serif;font-weight:900;font-size:28px;letter-spacing:6px;background:linear-gradient(135deg,#4f46e5,#06b6d4,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;display:inline-block}
+.hd .sub{color:#6666aa;font-size:12px;letter-spacing:2px;margin-top:6px;text-transform:uppercase}
+.hd .ts{color:#444477;font-size:11px;margin-top:3px}
+.hd .badge{display:inline-block;background:rgba(79,70,229,0.2);border:1px solid rgba(79,70,229,0.3);border-radius:20px;padding:2px 12px;font-size:10px;color:#8888dd;margin-top:6px;letter-spacing:1px}
+
+/* === Toolbar === */
+.tb{display:flex;gap:8px;max-width:900px;margin:16px auto;flex-wrap:wrap;align-items:center}
+.tb .tab{padding:7px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:#6666aa;transition:all 0.2s}
+.tb .tab:hover{background:rgba(79,70,229,0.1);border-color:rgba(79,70,229,0.3);color:#aaaaff}
+.tb .tab.on{background:rgba(79,70,229,0.2);border-color:#4f46e5;color:#c8c8ff;box-shadow:0 0 20px rgba(79,70,229,0.1)}
+.tb .tab .bc{background:rgba(255,255,255,0.1);border-radius:20px;padding:0 7px;font-size:10px;margin-left:4px}
+.tb .tab.on .bc{background:rgba(79,70,229,0.3)}
+.sbox{flex:1;min-width:140px}
+.sbox input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:#e0e0f0;padding:8px 14px;border-radius:8px;font-size:12px;outline:none;transition:border 0.2s}
+.sbox input:focus{border-color:#4f46e5;box-shadow:0 0 15px rgba(79,70,229,0.1)}
+.sbox input::placeholder{color:#444477}
+.st{display:flex;gap:4px}
+.st button{padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03);color:#6666aa;font-size:11px;cursor:pointer;font-weight:600;transition:all 0.15s}
+.st button:hover{background:rgba(255,255,255,0.06)}
+.st button.on{background:#1a1a3e;border-color:#4f46e5;color:#aaaaff}
+
+/* === Game List === */
+.l{max-width:900px;margin:0 auto}
+.c{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:12px 16px;margin-bottom:8px;transition:all 0.2s;cursor:pointer;position:relative}
+.c:hover{background:rgba(79,70,229,0.06);border-color:rgba(79,70,229,0.2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(79,70,229,0.08)}
+.c:active{transform:scale(0.995)}
+.c.free{background:rgba(16,185,129,0.04);border-color:rgba(16,185,129,0.1)}
+.c.free:hover{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2)}
+
+/* === Rank badge === */
+.r{width:24px;height:24px;border-radius:6px;background:#1a1a3e;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#4f46e5;flex-shrink:0;font-family:'Orbitron',sans-serif;border:1px solid rgba(79,70,229,0.15)}
+.r.t1{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.r.t2{color:#06b6d4;border-color:rgba(6,182,212,0.2)}
+.r.t3{color:#8b5cf6;border-color:rgba(139,92,246,0.2)}
+
+/* === Thumbnail === */
+.th{width:52px;height:52px;border-radius:8px;flex-shrink:0;object-fit:cover;background:#1a1a2e;display:block;border:1px solid rgba(255,255,255,0.04)}
+
+/* === Info === */
+.i{flex:1;min-width:0}
+.i .nm{font-size:14px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c8c8f0}
+.i .pr{font-size:11px;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.i .pr .wo{color:#ff6b6b;text-decoration:line-through;font-size:10px}
+.i .pr .nw{color:#7cfc00;font-weight:700;font-size:13px}
+.i .pr .dc{background:rgba(255,170,0,0.15);color:#ffaa00;font-size:10px;font-weight:700;padding:1px 8px;border-radius:20px;border:1px solid rgba(255,170,0,0.2)}
+.i .pr .fg{background:rgba(16,185,129,0.15);color:#10b981;font-size:9px;font-weight:700;padding:2px 10px;border-radius:20px;border:1px solid rgba(16,185,129,0.2);letter-spacing:0.5px}
+.dbar{width:50px;flex-shrink:0}
+.dbb{height:5px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,0.05)}
+.dbf{height:100%;border-radius:3px;background:linear-gradient(90deg,#4f46e5,#06b6d4);transition:width 0.3s}
+.dbf.h{background:linear-gradient(90deg,#ff6b6b,#ff4444)}
+.dbf.m{background:linear-gradient(90deg,#f59e0b,#ffcc00)}
+
+/* === Open button === */
+.ob{padding:8px 16px;border-radius:8px;font-size:11px;font-weight:600;white-space:nowrap;flex-shrink:0;border:none;cursor:pointer;background:linear-gradient(135deg,rgba(79,70,229,0.2),rgba(6,182,212,0.2));color:#aaaaff;transition:all 0.2s;text-decoration:none;border:1px solid rgba(79,70,229,0.15)}
+.ob:hover{background:linear-gradient(135deg,rgba(79,70,229,0.4),rgba(6,182,212,0.3));color:#fff;box-shadow:0 0 20px rgba(79,70,229,0.15);transform:scale(1.02)}
+
+/* === Footer === */
+.ft{text-align:center;color:#333366;font-size:11px;margin-top:24px;padding:10px;border-top:1px solid rgba(255,255,255,0.03)}
+
+/* === Responsive === */
+@media(max-width:640px){
+  body{padding:10px}
+  .hd h1{font-size:20px;letter-spacing:3px}
+  .tb{gap:6px}
+  .tb .tab{padding:5px 10px;font-size:10px}
+  .c{padding:10px 12px;gap:10px}
+  .th{width:42px;height:42px}
+  .i .nm{font-size:13px}
+  .dbar{width:30px}
+  .ob{padding:6px 12px;font-size:10px}
+  .r{width:20px;height:20px;font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<div class=lq><div class=b></div><div class=b></div><div class=b></div><div class=b></div><div class=b></div></div>
+<div class=sc></div>
+
+<div class=hd>
+  <h1>STEAM DISCOUNT CENTRAL</h1>
+  <div class=sub>All Discounted Games &bull; Sorted by Price</div>
+  <div class=ts id=updateInfo>Updated: 2026-06-27 22:51 | 67 games loaded</div>
+  <div class=badge id=badgeInfo>67 GAMES ON SALE</div>
+</div>
+
+<div class=tb>
+  <div class="tab on" data-t=a onclick=sw('a')>All <span class=bc id=bcAll>67</span></div>
+  <div class=tab data-t=f onclick=sw('f')>Free <span class=bc id=bcFree>0</span></div>
+  <div class=tab data-t=p onclick=sw('p')>Sale <span class=bc id=bcSale>67</span></div>
+  <div class=sbox><input id=s placeholder="Search games..." oninput=r()></div>
+  <div class=st>
+    <button class=on data-s=p onclick=ss('p')>Price</button>
+    <button data-s=d onclick=ss('d')>-%</button>
+    <button data-s=n onclick=ss('n')>A-Z</button>
+  </div>
+</div>
+
+<div class=l id=ll></div>
+<div class=ft id=ff></div>
+
+<script>
+function _li(img,id){var _u=['picture/Steam%20picture/'+id+'.jpg','https://shared.steamstatic.com/store_item_assets/steam/apps/'+id+'/header.jpg','https://steamcdn-a.akamaihd.net/steam/apps/'+id+'/header.jpg','https://cdn.cloudflare.steamstatic.com/steam/apps/'+id+'/header.jpg','default.jpg'],_c=0;function _n(){if(_c>=_u.length){img.style.display='none';return}img.src=_u[_c++];img.onerror=_n}_n()}
+var D = [{"i":1222140,"n":"底特律：化身为人","o":136,"f":14,"d":90},{"i":1888930,"n":"The Last of Us™ Part I","o":414,"f":207,"d":50},{"i":703080,"n":"动物园之星","o":180,"f":9,"d":95},{"i":413150,"n":"Stardew Valley","o":48,"f":29,"d":40},{"i":312520,"n":"雨世界","o":86,"f":9,"d":90},{"i":4292440,"n":"The Minesweeper","o":22,"f":13,"d":40},{"i":4385590,"n":"大荒消劫录","o":18,"f":14,"d":20},{"i":2399830,"n":"方舟: 生存飞升","o":248,"f":62,"d":75},{"i":250900,"n":"The Binding of Isaac: Rebirth","o":48,"f":5,"d":90},{"i":783409,"n":"Call of Duty®: Modern Warfare® II","o":446,"f":45,"d":90},{"i":4692340,"n":"Coastal Summit Sports: College Athletics 27","o":63,"f":54,"d":15},{"i":1091500,"n":"赛博朋克 2077","o":298,"f":89,"d":70},{"i":2405,"n":"The Binding of Isaac: Rebirth Complete Bundle","o":172,"f":17,"d":90},{"i":1693980,"n":"死亡空间","o":248,"f":25,"d":90},{"i":4522710,"n":"Swarmbound","o":15,"f":11,"d":25},{"i":32470,"n":"《赛博朋克 2077：终极版》","o":447,"f":164,"d":60},{"i":1144200,"n":"Ready or Not","o":159,"f":80,"d":50},{"i":2001120,"n":"双影奇境","o":198,"f":129,"d":35},{"i":2651280,"n":"Marvel\u0027s Spider-Man 2","o":398,"f":267,"d":33},{"i":3595230,"n":"《使命召唤®：现代战争® II 2022》","o":446,"f":45,"d":90},{"i":1030300,"n":"Hollow Knight: Silksong","o":76,"f":57,"d":25},{"i":1943950,"n":"Escape the Backrooms","o":37,"f":30,"d":20},{"i":2246340,"n":"Monster Hunter Wilds","o":348,"f":146,"d":58},{"i":401920,"n":"The Binding of Isaac: Afterbirth","o":38,"f":4,"d":90},{"i":4755630,"n":"Space Invasion Infinite","o":6,"f":5,"d":10},{"i":1086940,"n":"博德之门3","o":298,"f":224,"d":25},{"i":3240220,"n":"Grand Theft Auto V 增强版","o":149,"f":74,"d":50},{"i":1174180,"n":"Red Dead Redemption 2","o":279,"f":70,"d":75},{"i":4105080,"n":"贝如塔按摩店模拟器 Beta Massage Parlor Simulator","o":28,"f":19,"d":30},{"i":3489700,"n":"剑星","o":268,"f":180,"d":33},{"i":4787760,"n":"VantGrid","o":29,"f":25,"d":15},{"i":1868140,"n":"潜水员戴夫 DAVE THE DIVER","o":80,"f":40,"d":50},{"i":292030,"n":"巫师 3：狂猎","o":149,"f":15,"d":90},{"i":4821000,"n":"Sepulchre Machine","o":42,"f":25,"d":40},{"i":814380,"n":"Sekiro™: Shadows Die Twice - GOTY Edition","o":268,"f":134,"d":50},{"i":648800,"n":"Raft","o":77,"f":52,"d":33},{"i":3405690,"n":"EA SPORTS FC™ 26","o":118,"f":24,"d":80},{"i":2974020,"n":"Codex Combat","o":33,"f":28,"d":15},{"i":1304930,"n":"The Outlast Trials","o":136,"f":41,"d":70},{"i":4568990,"n":"决战勋章：超级自走棋爆兵战","o":33,"f":23,"d":30},{"i":381210,"n":"黎明杀机","o":94,"f":38,"d":60},{"i":454650,"n":"DRAGON BALL XENOVERSE 2","o":98,"f":10,"d":90},{"i":4400980,"n":"Blood Gauntlet","o":18,"f":12,"d":35},{"i":4610800,"n":"Wizards 95","o":22,"f":19,"d":15},{"i":1551360,"n":"极限竞速：地平线 5","o":198,"f":99,"d":50},{"i":1771300,"n":"天国：拯救2","o":228,"f":91,"d":60},{"i":227300,"n":"Euro Truck Simulator 2","o":88,"f":22,"d":75},{"i":105600,"n":"Terraria","o":42,"f":21,"d":50},{"i":1623730,"n":"Palworld / 幻兽帕鲁","o":108,"f":76,"d":30},{"i":1426210,"n":"双人成行","o":198,"f":59,"d":70},{"i":447040,"n":"Watch_Dogs® 2","o":298,"f":15,"d":95},{"i":1364780,"n":"Street Fighter 6","o":198,"f":99,"d":50},{"i":2890650,"n":"Never Trust a Fox","o":33,"f":25,"d":25},{"i":3472040,"n":"NBA 2K26","o":298,"f":42,"d":86},{"i":298110,"n":"Far Cry® 4","o":148,"f":15,"d":90},{"i":2050650,"n":"Resident Evil 4","o":198,"f":50,"d":75},{"i":1326470,"n":"Sons Of The Forest","o":108,"f":32,"d":70},{"i":4520500,"n":"Puzzle","o":11,"f":7,"d":40},{"i":322330,"n":"饥荒联机版","o":48,"f":5,"d":90},{"i":431960,"n":"Wallpaper Engine：壁纸引擎","o":23,"f":18,"d":20},{"i":2138330,"n":"《赛博朋克 2077：往日之影》","o":149,"f":89,"d":40},{"i":4749170,"n":"Puzzles Desert","o":6,"f":4,"d":40},{"i":1475810,"n":"Ghostwire: Tokyo","o":249,"f":25,"d":90},{"i":4801330,"n":"HexLemma","o":42,"f":38,"d":10},{"i":261550,"n":"Mount \u0026 Blade II: Bannerlord","o":248,"f":99,"d":60},{"i":2183900,"n":"Warhammer 40,000: 星际战士2","o":249,"f":75,"d":70},{"i":4602730,"n":"这张不算 This One Doesn\u0027t Count","o":22,"f":20,"d":10}];
+var T = 'a', ST = 'p', Q = '';
+
+function F() {
+  var g = T==='f'?D.filter(function(x){return x.f===0}):T==='p'?D.filter(function(x){return x.f>0}):D;
+  if (Q) { var lq=Q.toLowerCase(); g=g.filter(function(x){return x.n.toLowerCase().indexOf(lq)!==-1}) }
+  if (ST==='p') g.sort(function(a,b){return a.f-b.f});
+  else if (ST==='d') g.sort(function(a,b){return b.d-a.d});
+  else g.sort(function(a,b){return a.n.localeCompare(b.n)});
+  return g;
+}
+
+function rc(n) {
+  if (n<4) return 't'+n;
+  return '';
+}
+
+function R() {
+  var g=F(), h='';
+  for (var i=0;i<g.length;i++) {
+    var x=g[i], fr=x.f===0;
+    var dc=fr?'<span class=wo>Was: &yen;'+x.o+'</span><span class=nw>FREE</span><span class=fg>FREE</span>':'<span class=wo>&yen;'+x.o+'</span><span class=nw>&yen;'+x.f+'</span><span class=dc> -'+x.d+'%</span>';
+    var u='steam://store/'+x.i+'/';
+    var bc=x.d>=80?'h':x.d>=50?'m':'';
+    var bw=Math.min(100,x.d);
+    var rk=(i<3)?'r t'+(i+1):'r';
+    h += '<div class="c'+(fr?' free':'')+'" onclick="window.location.href=\''+u+'\'"><div class="'+rk+'">'+(i+1)+'</div><img class="th" id="gi'+x.i+'" loading="lazy"><div class=i><span class=nm>'+x.n+'</span><div class=pr>'+dc+'</div></div>'+(fr?'':'<div class=dbar><div class=dbb><div class="dbf '+bc+'" style=width:'+bw+'%></div></div></div>')+'<button class=ob onclick="event.stopPropagation();window.location.href=\''+u+'\'">Open</button></div>';
+  }
+  if (!g.length) h='<div style="text-align:center;color:#444477;margin-top:80px;font-size:14px;padding:40px"><div style="font-size:40px;margin-bottom:16px;opacity:0.3">&#x1F50D;</div>No games match your search</div>';
+  document.getElementById('ll').innerHTML=h;
+  document.getElementById('ff').innerHTML='Showing <b>'+g.length+'</b> of <b>'+D.length+'</b> games &bull; Click any card to open in Steam';
+  for (var i=0;i<g.length;i++){var e=document.getElementById('gi'+g[i].i);if(e)_li(e,g[i].i);}
+}
+
+function r(){Q=document.getElementById('s').value.trim();R()}
+function sw(t){T=t;document.querySelectorAll('.tab').forEach(function(e){e.classList.remove('on')});document.querySelector('.tab[data-t="'+t+'"]').classList.add('on');R()}
+function ss(s){ST=s;document.querySelectorAll('.st button').forEach(function(e){e.classList.remove('on')});document.querySelector('.st button[data-s="'+s+'"]').classList.add('on');R()}
+R();
+</script>
+</body>
+</html>
